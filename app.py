@@ -373,40 +373,40 @@ MID_COUNTRY = country_options[len(country_options) // 2]
 
 def reset_defaults():
     st.session_state.update({
-        "s_gender":   "Female",
-        "s_country":  MID_COUNTRY,
-        "s_time":     DAILY_TIME_DEFAULT,
-        "s_age":      AGE_DEFAULT,
-        "s_income":   INCOME_DEFAULT,
-        "s_internet": INTERNET_DEFAULT,
-        "s_hour":     12,
-        "s_day":      "Monday",
+        "form_gender":   "Female",
+        "form_country":  MID_COUNTRY,
+        "form_time":     DAILY_TIME_DEFAULT,
+        "form_age":      AGE_DEFAULT,
+        "form_income":   INCOME_DEFAULT,
+        "form_internet": INTERNET_DEFAULT,
+        "form_hour":     12,
+        "form_day":      "Monday",
         "show_result": False,
     })
 
 def set_high_ctr():
     st.session_state.update({
-        "s_gender":   "Female",
-        "s_country":  HIGH_CTR_COUNTRY,
-        "s_time":     28,
-        "s_age":      56,
-        "s_income":   18_000,
-        "s_internet": 108,
-        "s_hour":     20,
-        "s_day":      "Saturday",
+        "form_gender":   "Female",
+        "form_country":  HIGH_CTR_COUNTRY,
+        "form_time":     28,
+        "form_age":      56,
+        "form_income":   18_000,
+        "form_internet": 108,
+        "form_hour":     20,
+        "form_day":      "Saturday",
         "show_result": False,
     })
 
 def set_low_ctr():
     st.session_state.update({
-        "s_gender":   "Male",
-        "s_country":  LOW_CTR_COUNTRY,
-        "s_time":     94,
-        "s_age":      24,
-        "s_income":   74_000,
-        "s_internet": 278,
-        "s_hour":     14,
-        "s_day":      "Wednesday",
+        "form_gender":   "Male",
+        "form_country":  LOW_CTR_COUNTRY,
+        "form_time":     94,
+        "form_age":      24,
+        "form_income":   74_000,
+        "form_internet": 278,
+        "form_hour":     14,
+        "form_day":      "Wednesday",
         "show_result": False,
     })
 
@@ -480,27 +480,21 @@ with st.form("prediction_form"):
         gender_sel = st.radio(
             "Gender",
             options=["Female", "Male"],
-            index=["Female", "Male"].index(st.session_state.get("s_gender", "Female")),
             horizontal=False,
             key="form_gender",
         )
 
     with cat_c2:
-        day_default  = st.session_state.get("s_day", "Monday")
-        day_idx      = DAY_NAMES.index(day_default) if day_default in DAY_NAMES else 0
-        day_sel      = st.selectbox("Day of Week", options=DAY_NAMES,
-                                    index=day_idx, key="form_day")
+        day_sel = st.selectbox(
+            "Day of Week",
+            options=DAY_NAMES,
+            key="form_day",
+        )
 
     with cat_c3:
-        country_default_raw = st.session_state.get("s_country", MID_COUNTRY)
-        country_idx = (
-            country_options.index(country_default_raw)
-            if country_default_raw in country_options else 0
-        )
         country_sel_display = st.selectbox(
             "Country",
             options=country_options,
-            index=country_idx,
             key="form_country",
         )
 
@@ -514,13 +508,11 @@ with st.form("prediction_form"):
         time_sel = st.slider(
             "Daily Time on Site  (minutes)",
             min_value=DAILY_TIME_MIN, max_value=DAILY_TIME_MAX,
-            value=st.session_state.get("s_time", DAILY_TIME_DEFAULT),
             step=1, key="form_time",
         )
         income_sel = st.slider(
             "Area Income  ($)",
             min_value=INCOME_MIN, max_value=INCOME_MAX,
-            value=st.session_state.get("s_income", INCOME_DEFAULT),
             step=500, format="$%d", key="form_income",
         )
 
@@ -528,13 +520,11 @@ with st.form("prediction_form"):
         internet_sel = st.slider(
             "Daily Internet Usage  (minutes)",
             min_value=INTERNET_MIN, max_value=INTERNET_MAX,
-            value=st.session_state.get("s_internet", INTERNET_DEFAULT),
             step=5, key="form_internet",
         )
         age_sel = st.slider(
             "Age",
             min_value=AGE_MIN, max_value=AGE_MAX,
-            value=st.session_state.get("s_age", AGE_DEFAULT),
             step=1, key="form_age",
         )
 
@@ -546,7 +536,6 @@ with st.form("prediction_form"):
         hour_sel = st.slider(
             "Hour of Day  (0 = midnight)",
             min_value=0, max_value=23,
-            value=st.session_state.get("s_hour", 12),
             step=1, key="form_hour",
         )
 
