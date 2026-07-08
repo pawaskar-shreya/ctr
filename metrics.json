@@ -1,0 +1,28 @@
+{
+  "val_auc": 0.9341249621140509,
+  "val_logloss": 0.33207851578558895,
+  "val_accuracy": 0.8625,
+  "overall_ctr": 0.4917,
+  "model_feature_cols": [
+    "Gender",
+    "Country",
+    "Daily_Time_Spent_on_Site",
+    "Age",
+    "Area_Income",
+    "Daily_Internet_Usage",
+    "hour",
+    "day_of_week"
+  ],
+  "cat_cols": [
+    "Gender",
+    "Country"
+  ],
+  "numeric_cols": [
+    "Daily_Time_Spent_on_Site",
+    "Age",
+    "Area_Income",
+    "Daily_Internet_Usage",
+    "hour",
+    "day_of_week"
+  ]
+}
